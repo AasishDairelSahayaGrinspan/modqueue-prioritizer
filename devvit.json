@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "modqueuesbot",
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Prioritize modqueue",
+        "description": "Score and rank modqueue items to triage quickly.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/prioritize-modqueue"
+      }
+    ]
+  },
+  "forms": {
+    "prioritizeModqueue": "/internal/form/prioritize-modqueue-submit",
+    "priorityResults": "/internal/form/priority-results-submit"
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "permissions": {
+    "reddit": true
+  },
+  "settings": {
+    "subreddit": {
+      "reportWeight": {
+        "type": "number",
+        "label": "Report weight",
+        "helpText": "Score added per report.",
+        "defaultValue": 3
+      },
+      "newAccountDays": {
+        "type": "number",
+        "label": "New account age (days)",
+        "helpText": "Accounts newer than this are flagged.",
+        "defaultValue": 7
+      },
+      "newAccountWeight": {
+        "type": "number",
+        "label": "New account weight",
+        "helpText": "Score added for new accounts.",
+        "defaultValue": 4
+      },
+      "lowKarmaThreshold": {
+        "type": "number",
+        "label": "Low karma threshold",
+        "helpText": "Total karma at or below this is flagged.",
+        "defaultValue": 50
+      },
+      "lowKarmaWeight": {
+        "type": "number",
+        "label": "Low karma weight",
+        "helpText": "Score added for low karma.",
+        "defaultValue": 3
+      },
+      "suspiciousDomains": {
+        "type": "paragraph",
+        "label": "Suspicious domains",
+        "helpText": "Comma or newline-separated hostnames to flag.",
+        "placeholder": "example.com\nbit.ly",
+        "defaultValue": ""
+      },
+      "domainWeight": {
+        "type": "number",
+        "label": "Suspicious domain weight",
+        "helpText": "Score added when a post URL matches your list.",
+        "defaultValue": 3
+      },
+      "crowdControlWeight": {
+        "type": "number",
+        "label": "Crowd control weight",
+        "helpText": "Score added when comments are collapsed by crowd control.",
+        "defaultValue": 2
+      },
+      "spamWeight": {
+        "type": "number",
+        "label": "Spam signal weight",
+        "helpText": "Score added when content is marked as spam.",
+        "defaultValue": 5
+      }
+    }
+  },
+  "dev": {
+    "subreddit": "modqueuesbot_dev"
+  }
+}
